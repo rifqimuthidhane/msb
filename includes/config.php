@@ -2,10 +2,10 @@
 // =========================
 // Konfigurasi Database
 // =========================
-$host = "localhost";
+$host = "mysql.railway.internal";
 $user = "root";       // ganti sesuai hosting
-$pass = "";           // password database
-$db   = "msb_db";     // nama database
+$pass = "BSdndkcnWAtEJZTTrkprWPnIrPIdAtlb";           // password database
+$db   = "railway";     // nama database
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8", $user, $pass);
@@ -17,5 +17,5 @@ try {
 // =========================
 // Konfigurasi Global
 // =========================
-$base_url = "http://localhost/msb/";  // ganti sesuai hosting
+$base_url = "https://msb-production.up.railway.app";  // ganti sesuai hosting
 date_default_timezone_set("Asia/Jakarta");
