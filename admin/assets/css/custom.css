@@ -1,0 +1,11 @@
+/* Atur agar kolom menjadi flex container */
+.row .col-md-3 {
+    display: flex;
+}
+
+/* Atur agar card mengisi seluruh tinggi kolom dan kontennya diatur secara vertikal */
+.card {
+    width: 100%; /* Memastikan card mengisi lebar kolom */
+    display: flex;
+    flex-direction: column;
+}

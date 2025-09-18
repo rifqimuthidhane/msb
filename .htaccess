@@ -1,0 +1,79 @@
+# =========================
+# Gunakan index.php sebagai default
+# =========================
+DirectoryIndex index.php
+
+# =========================
+# Matikan listing folder
+# =========================
+Options -Indexes
+
+# =========================
+# Lindungi file sensitif
+# =========================
+<FilesMatch "\.(env|ini|config|inc|bak)$">
+    Require all denied
+</FilesMatch>
+
+# =========================
+# Aktifkan RewriteEngine
+# =========================
+RewriteEngine On
+RewriteBase /msb/
+
+# =========================
+# Jangan rewrite jika file/folder ada (CSS, JS, gambar, dll)
+# =========================
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# =========================
+# Project detail dengan ID + slug
+# =========================
+RewriteRule ^project/([0-9]+)/([a-zA-Z0-9-]+)$ project-detail.php?id=$1&slug=$2 [L,QSA]
+
+# =========================
+# Jangan blokir PHP di folder admin
+# =========================
+RewriteCond %{REQUEST_URI} !^/msb/(index\.php|project-detail\.php|admin/) 
+RewriteRule ^(.*\.php)$ - [F,L]
+
+# =========================
+# Jangan rewrite folder admin ke public index.php
+# =========================
+RewriteCond %{REQUEST_URI} ^/msb/admin/ [NC]
+RewriteRule ^ - [L]
+
+# =========================
+# Semua request lain diarahkan ke index.php (frontend)
+# =========================
+RewriteRule ^.*$ index.php [L]
+
+# =========================
+# Header keamanan tambahan
+# =========================
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# =========================
+# Cache untuk file statis
+# =========================
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+</IfModule>
+
+# Halaman error khusus
+ErrorDocument 403 /msb/errors/403.php
+ErrorDocument 404 /msb/errors/404.php
+ErrorDocument 500 /msb/errors/500.php
